@@ -1,3 +1,2 @@
-"""
-NOVA Coin core package.
-"""
+from .wallet import Wallet
+from .transaction import Transaction

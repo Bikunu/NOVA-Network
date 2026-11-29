@@ -1,23 +1,27 @@
-from src.blockchain import Block, Blockchain
+from src.novacoin.transaction import Transaction
 
-def test_transaction_block():
-    chain = Blockchain()
 
-    block = Block(
-        index=1,
-        previous_hash=chain.chain[0].hash,
-        data={
-            "from": "ALICE",
-            "to": "BOB",
-            "amount": 10
-        }
+def test_transaction_sign_and_verify():
+    tx = Transaction(
+        sender="alice",
+        receiver="bob",
+        amount=10,
     )
 
-    chain.chain.append(block)
+    tx.sign("alice-private-key")
 
-    assert len(chain.chain) == 2
-    assert chain.chain[1].data["amount"] == 10
-    assert chain.is_valid()
+    assert tx.signature is not None
+    assert tx.verify() is True
 
-    print("Transaction Block: PASS")
-    print("Blockchain Integrity: PASS")
+
+def test_transaction_rejects_tampering():
+    tx = Transaction(
+        sender="alice",
+        receiver="bob",
+        amount=10,
+    )
+
+    tx.sign("alice-private-key")
+    tx.amount = 20
+
+    assert tx.verify() is False
