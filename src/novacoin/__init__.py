@@ -1,0 +1,3 @@
+"""
+NOVA Coin core package.
+"""
