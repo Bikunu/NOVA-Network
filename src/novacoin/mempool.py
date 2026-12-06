@@ -6,7 +6,7 @@ class Mempool:
         self.transactions = []
 
     def add_transaction(self, transaction):
-        if not TransactionValidator.validate(transaction):
+        if not TransactionValidator.validate_signed(transaction):
             return False
 
         self.transactions.append(transaction)

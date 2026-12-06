@@ -1,22 +1,24 @@
 from src.novacoin.mempool import Mempool
+from src.novacoin.wallet import Wallet
 
 
 def test_mempool_add_and_get():
     mempool = Mempool()
+    wallet = Wallet()
 
-    tx = {"sender": "A", "receiver": "B", "amount": 10}
+    tx = wallet.create_transaction("B", 10)
 
-    mempool.add_transaction(tx)
-
+    assert mempool.add_transaction(tx) is True
     assert mempool.get_transactions() == [tx]
 
 
 def test_mempool_clear():
     mempool = Mempool()
+    wallet = Wallet()
 
-    tx = {"sender": "A", "receiver": "B", "amount": 10}
+    tx = wallet.create_transaction("B", 10)
+    assert mempool.add_transaction(tx) is True
 
-    mempool.add_transaction(tx)
     mempool.clear()
 
     assert mempool.get_transactions() == []

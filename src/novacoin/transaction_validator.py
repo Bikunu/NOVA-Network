@@ -39,3 +39,11 @@ class TransactionValidator:
             return verify() is True
         except Exception:
             return False
+
+    @staticmethod
+    def validate_signed(transaction):
+        """Accept only transaction objects with a valid signature."""
+        if transaction is None or isinstance(transaction, dict):
+            return False
+
+        return TransactionValidator.validate(transaction)
