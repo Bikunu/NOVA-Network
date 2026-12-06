@@ -21,7 +21,8 @@ class Block:
 
         encoded = json.dumps(
             block_data,
-            sort_keys=True
+            sort_keys=True,
+            default=lambda obj: obj.hex() if isinstance(obj, bytes) else obj.__dict__
         ).encode()
 
         return hashlib.sha256(encoded).hexdigest()
